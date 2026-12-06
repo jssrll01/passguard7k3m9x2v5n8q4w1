@@ -1,0 +1,11 @@
+@import '@fontsource/inter/400.css';@import '@fontsource/inter/600.css';@import '@fontsource/jetbrains-mono/500.css';
+@tailwind base;@tailwind components;@tailwind utilities;
+:root[data-theme=dark]{--bg:7 11 20;--surface:14 22 38;--line:27 39 64;--fg:232 238 248;--muted:140 153 178;--cyan:34 211 238;--violet:139 92 246}
+:root[data-theme=light]{--bg:244 247 251;--surface:255 255 255;--line:214 222 236;--fg:11 18 32;--muted:84 98 122;--cyan:8 117 150;--violet:109 58 220}
+body{@apply bg-bg text-fg font-sans antialiased;background-image:linear-gradient(rgb(var(--line)/.25) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--line)/.25) 1px,transparent 1px);background-size:48px 48px;overflow-x:hidden}
+.glass{@apply bg-surface/70 border border-line rounded-2xl backdrop-blur-xl}
+:focus-visible{outline:2px solid rgb(var(--cyan));outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+:root[data-theme=dark]{--ok:52 211 153;--warn:251 191 36;--bad:244 63 94;--orange:251 146 60}
+:root[data-theme=light]{--ok:4 120 87;--warn:161 98 7;--bad:190 18 60;--orange:194 65 12}
+:root[data-motion=reduce] *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
