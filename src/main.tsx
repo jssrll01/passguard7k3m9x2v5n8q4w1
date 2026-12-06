@@ -1,3 +1,4 @@
+import { installGuards } from './core/utils/lockdown'
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { MotionConfig } from 'framer-motion'
@@ -12,3 +13,4 @@ function Root() {
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}><App /></BrowserRouter></MotionConfig>
 }
 createRoot(document.getElementById('root')!).render(<React.StrictMode><ErrorBoundary><Root /></ErrorBoundary></React.StrictMode>)
+installGuards()

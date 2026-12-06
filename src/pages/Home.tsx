@@ -16,7 +16,7 @@ function LiveDemo() {
   useEffect(() => {
     const full = SAMPLES[i].length
     if (reduced) { setN(full); const t = setTimeout(() => setI(x => (x + 1) % SAMPLES.length), 3000); return () => clearTimeout(t) }
-    const t = setTimeout(() => n < full ? setN(n + 1) : (setN(0), setI(x => (x + 1) % SAMPLES.length)), n < full ? 80 : 2200)
+    const t = setTimeout(() => n < full ? setN(n + 1) : (setN(0), setI(x => (x + 1) % SAMPLES.length)), n < full ? 140 : 2200)
     return () => clearTimeout(t)
   }, [i, n, reduced])
   const text = SAMPLES[i].slice(0, n), r = analyzePassword(text)
@@ -31,7 +31,7 @@ export function Home() {
   const ref = usePageFocus(), words = 'Know how strong your password really is'.split(' ')
   return <div className="space-y-24">
     <section className="relative text-center pt-8 space-y-8">
-      <div aria-hidden className="absolute -z-10 inset-0 overflow-hidden"><motion.div className="absolute w-80 h-80 rounded-full bg-cyan/20 blur-3xl left-1/4 top-0" animate={{ x: [0, 40, 0], y: [0, 30, 0] }} transition={{ duration: 14, repeat: Infinity }} /><motion.div className="absolute w-80 h-80 rounded-full bg-violet/20 blur-3xl right-1/4 top-10" animate={{ x: [0, -40, 0], y: [0, -20, 0] }} transition={{ duration: 16, repeat: Infinity }} /></div>
+      <div aria-hidden className="absolute -z-10 inset-0 overflow-hidden"><motion.div className="absolute w-80 h-80 rounded-full orb-c left-1/4 top-0" /><motion.div className="absolute w-80 h-80 rounded-full orb-v right-1/4 top-10" /></div>
       <div className="flex justify-center"><AnimatedShield size={96} /></div>
       <h1 ref={ref} tabIndex={-1} className="text-4xl md:text-6xl font-semibold max-w-3xl mx-auto outline-none" aria-label={words.join(' ')}>{words.map((w, k) => <motion.span aria-hidden key={k} className="inline-block mr-3" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .3 + k * .08 }}>{w}</motion.span>)}</h1>
       <p className="text-muted max-w-xl mx-auto">Check a password’s strength, see how fast it could be cracked, and generate a better one. It all happens on your device.</p>

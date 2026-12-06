@@ -30,7 +30,7 @@ export function Generator() {
       if (explicit) { setSpin(n => n + 1); setHist(h => [{ v: c.value, l: c.analysis.level.name }, ...h].slice(0, 20)) } }
     catch (e) { setErr((e as Error).message); setCur(null) }
   }, [s, target])
-  useEffect(() => { run(false) }, [run])
+  useEffect(() => { const t = setTimeout(() => run(false), 250); return () => clearTimeout(t) }, [run])
   useEffect(() => () => clearInterval(timer.current), [])
   const startClear = () => {
     if (!autoClear) return; clearInterval(timer.current); setLeft(usePrefs.getState().clipboardSeconds || 30)
@@ -48,7 +48,7 @@ export function Generator() {
     <Tabs<Mode> label="Generator mode" value={s.mode} onChange={m => update({ mode: m })} tabs={[{ id: 'random', label: 'Random', icon: <KeyRound size={16} /> }, { id: 'passphrase', label: 'Passphrase', icon: <Type size={16} /> }, { id: 'memorable', label: 'Memorable', icon: <Sparkles size={16} /> }, { id: 'pin', label: 'PIN', icon: <Hash size={16} /> }]} />
     <div className="glass p-6 space-y-4">
       {err ? <p role="alert" className="text-bad">{err}</p> : <>
-        <div className="flex items-start gap-2"><motion.p key={cur?.value} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex-1 font-mono text-2xl md:text-3xl break-all leading-snug" aria-label="Generated password">
+        <div className="flex items-start gap-2"><motion.p key={cur?.value} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex-1 font-mono text-2xl md:text-3xl break-all leading-snug" aria-label="Generated password" data-selectable>
           {cur ? [...cur.value].map((c, i) => <span key={i} className={charCls(c)}>{c}</span>) : '…'}</motion.p>
           {cur && <CopyButton value={cur.value} label="Copy password" onCopied={startClear} />}</div>
         <p className="text-xs text-muted">Letters plain, <span className="text-cyan font-bold">digits bold</span>, <span className="text-violet underline decoration-dotted">symbols underlined</span> · {cur?.entropyBits.toFixed(0)} bits of entropy</p>
